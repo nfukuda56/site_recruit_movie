@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>杉並電機株式会社 面接会サイネージ v2.1（4分ループ）</title>
+<style>
+html,body{margin:0;padding:0;width:100vw;height:100vh;overflow:hidden;background:#0B1512;
+ font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;cursor:none}
+#stage{position:absolute;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ transform:scale(1);will-change:transform}
+.slide.on img.zin{animation:zin 4.6s linear forwards}
+.slide.on img.zout{animation:zout 4.6s linear forwards}
+@keyframes zin{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes zout{from{transform:scale(1.07)}to{transform:scale(1)}}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,10,8,.14) 45%,rgba(4,10,8,.66) 100%)}
+.label{position:absolute;left:6.2%;top:7.5%;color:rgba(255,255,255,.82);font-weight:700;
+ font-size:clamp(12px,1.35vw,26px);letter-spacing:.22em}
+.label::after{content:"";display:block;width:46px;height:3px;margin-top:8px;background:var(--acc)}
+.txt{position:absolute;left:6.2%;bottom:13%;max-width:84%}
+.main{color:#fff;font-weight:900;font-size:clamp(26px,3.6vw,68px);line-height:1.35;
+ padding-left:26px;border-left:8px solid var(--acc);text-shadow:0 3px 16px rgba(0,0,0,.55)}
+.sub{color:#E4F0EB;font-size:clamp(15px,1.9vw,36px);margin-top:14px;padding-left:34px;
+ text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.dark .txt{left:0;right:0;bottom:auto;top:50%;transform:translateY(-50%);max-width:none;text-align:center}
+.dark .main{border:none;padding:0;font-size:clamp(34px,4.8vw,92px)}
+.dark .main::after{content:"";display:block;width:120px;height:6px;margin:26px auto 0;background:var(--acc)}
+.dark .sub{padding:0;margin-top:26px;color:#A0BEB2;letter-spacing:.28em;font-size:clamp(13px,1.7vw,32px)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
+#badge{position:fixed;right:1.6%;bottom:2.8%;z-index:9999;pointer-events:none;
+ display:flex;align-items:center;gap:.55em;
+ background:rgba(4,14,11,.72);border:1px solid rgba(52,211,153,.45);border-radius:8px;
+ padding:.45em .9em;color:#fff;font-weight:700;font-size:clamp(14px,1.5vw,30px);
+ letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#badge .bar{width:.45em;height:1.15em;background:#34D399;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="badge"><span class="bar"></span>杉並電機(株)　多摩チャレ&nbsp;&nbsp;26,07,15</div>
+<script>
+var CUTS = [{"img": "", "main": "", "sub": "", "label": "", "accent": "#34D399", "dark": true, "plain": true, "dur": 3000}, {"img": "photos/cut01.jpg", "main": "杉並電機株式会社", "sub": "SUGINAMI DENKI CO., LTD.", "label": "", "accent": "#34D399", "dark": true}, {"img": "photos/cut02.jpg", "main": "あなたの手が、世界をつなぐ。", "sub": "", "label": "", "accent": "#34D399", "dark": true}, {"img": "photos/cut03.jpg", "main": "その手の中に、", "sub": "世界がある。", "label": "", "accent": "#34D399", "dark": false}, {"img": "photos/cut04.jpg", "main": "スマホも、車も、ゲーム機も。", "sub": "世界の「あたりまえ」は、この手から。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut05.jpg", "main": "世界中のポケットに、", "sub": "私たちの技術がある。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut06.jpg", "main": "小さな部品が、", "sub": "大きな世界とつながっている。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut07.jpg", "main": "ここでつくったものが、", "sub": "誰かの毎日を支えている。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut08.jpg", "main": "精密の先に、日常がある。", "sub": "", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut09.jpg", "main": "見えない場所で、", "sub": "確かに役立っている。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut10.jpg", "main": "一つの部品が、", "sub": "一つのつながりになる。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut11.jpg", "main": "検査を終えた部品が、", "sub": "ここから世界へ。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut12.jpg", "main": "国内外の電子部品メーカーへ。", "sub": "", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut13.jpg", "main": "東京・羽村から、世界へ。", "sub": "コネクタ用精密部品の専門工場。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut14.jpg", "main": "私たちの技術は、", "sub": "静かに世界を支えている。", "label": "WHERE IT LIVES ― 世界のどこかで", "accent": "#34D399", "dark": false}, {"img": "photos/cut15.jpg", "main": "金型づくりから、", "sub": "プレス加工まで、社内一貫。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut16.jpg", "main": "図面の先に、実物がある。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut17.jpg", "main": "1000分の1ミリ、", "sub": "譲れない。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut18.jpg", "main": "手のひらほどの金型に、", "sub": "技術のすべてを。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut19.jpg", "main": "図面に息を吹き込む仕事。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut20.jpg", "main": "経験が、精度を育てる。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut21.jpg", "main": "一巻きの金属材料から、", "sub": "すべては始まる。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut22.jpg", "main": "材料をセットし、", "sub": "製品が生まれる。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut23.jpg", "main": "その手が、精度をつくる。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut24.jpg", "main": "ミクロン単位の、こだわり。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut25.jpg", "main": "高速プレスが、今日も動く。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut26.jpg", "main": "同じ品質を、何万回でも。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut27.jpg", "main": "正確に、打ち抜く。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut28.jpg", "main": "機械を操るのは、人の技術。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut29.jpg", "main": "静けさの中に、", "sub": "確かな仕事がある。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut30.jpg", "main": "顕微鏡の先に、品質がある。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut31.jpg", "main": "キズひとつ見逃さない、その目。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut32.jpg", "main": "測る力が、信頼をつくる。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut33.jpg", "main": "データが、品質を語る。", "sub": "", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut34.jpg", "main": "品質は、検査ではなく", "sub": "工程でつくり込む。", "label": "THE CRAFT ― 精密をつくる", "accent": "#34D399", "dark": false}, {"img": "photos/cut35.jpg", "main": "体操から始まる、今日という日。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut36.jpg", "main": "朝礼で、一日が動き出す。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut37.jpg", "main": "今日も、全員で品質をつくる。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut38.jpg", "main": "チームで共有して、仕事に入る。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut39.jpg", "main": "わからないことは、聞けばいい。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut40.jpg", "main": "先輩が、一つずつ教えてくれる。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut41.jpg", "main": "隣にいる人が、いちばんの先生。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut42.jpg", "main": "26人の、それぞれの持ち場。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut43.jpg", "main": "一人じゃない。", "sub": "だから続けられる。", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut44.jpg", "main": "経験も、年齢も、ちがう仲間たち。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut45.jpg", "main": "声をかけあう、それだけで変わる。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut46.jpg", "main": "上下なく、話せる現場。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut47.jpg", "main": "支え合って、今日も一日。", "sub": "", "label": "THE PEOPLE ― 現場の空気", "accent": "#F59E0B", "dark": false}, {"img": "photos/cut48.jpg", "main": "良いモノは、", "sub": "良い人より創られる。", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut49.jpg", "main": "誇りは、", "sub": "目に見えないところに宿る。", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut50.jpg", "main": "小さな部品に、", "sub": "大きな仕事を。", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut51.jpg", "main": "精度は、積み重ねの結果。", "sub": "", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut52.jpg", "main": "未経験から、", "sub": "始められるものづくり。", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut53.jpg", "main": "技術は、次の世代へ。", "sub": "", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut54.jpg", "main": "誰かの「あたりまえ」を、", "sub": "支えている。", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut55.jpg", "main": "ものをつくる、その手応え。", "sub": "", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut56.jpg", "main": "この現場に、あなたの場所がある。", "sub": "", "label": "PRIDE ― 私たちの誇り", "accent": "#34D399", "dark": false}, {"img": "photos/cut57.jpg", "main": "あなたの手も、", "sub": "世界とつながる。", "label": "", "accent": "#34D399", "dark": false}, {"img": "photos/cut58.jpg", "main": "杉並電機株式会社", "sub": "SUGINAMI DENKI CO., LTD.", "label": "", "accent": "#34D399", "dark": true}, {"img": "photos/cut59.jpg", "main": "あなたの手が、世界をつなぐ。", "sub": "", "label": "", "accent": "#34D399", "dark": true}, {"img": "photos/cut60.jpg", "main": "", "sub": "", "label": "", "accent": "#34D399", "dark": true}, {"img": "", "main": "", "sub": "", "label": "", "accent": "#34D399", "dark": true, "plain": true, "dur": 3000}];
+var DUR = 4000;
+var stage = document.getElementById('stage');
+function build(c, zdir){
+  var s = document.createElement('div');
+  s.className = 'slide' + (c.dark ? ' dark' : '');
+  s.style.setProperty('--acc', c.accent);
+  var h = '';
+  if(c.dark && !c.plain){ h += '<div class="grid"></div>'; }
+  else { h += '<img class="'+zdir+'" src="'+c.img+'">'; h += '<div class="scrim"></div>'; }
+  if(c.label && !c.dark){ h += '<div class="label">'+c.label+'</div>'; }
+  h += '<div class="txt">';
+  if(c.main){ h += '<div class="main">'+c.main+'</div>'; }
+  if(c.sub){ h += '<div class="sub">'+c.sub+'</div>'; }
+  h += '</div>';
+  s.innerHTML = h;
+  return s;
+}
+var idx = 0, cur = null;
+function show(i){
+  var c = CUTS[i];
+  var s = build(c, i % 2 ? 'zout' : 'zin');
+  stage.appendChild(s);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.classList.add('on'); }); });
+  if(cur){ var old = cur; old.classList.remove('on'); setTimeout(function(){ old.remove(); }, 1000); }
+  cur = s;
+  // 先読み
+  var nx = CUTS[(i+1) % CUTS.length];
+  if(!nx.dark){ (new Image()).src = nx.img; }
+}
+function schedule(){ setTimeout(function(){ idx = (idx + 1) % CUTS.length; show(idx); schedule(); }, CUTS[idx].dur || DUR); }
+show(0);
+schedule();
+document.addEventListener('dblclick', function(){
+  if(document.fullscreenElement){ document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }
+});
+</script>
+</body>
+</html>
